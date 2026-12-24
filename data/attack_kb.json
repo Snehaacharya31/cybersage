@@ -1,0 +1,128 @@
+[
+  {
+    "id": "T1110",
+    "name": "Brute Force",
+    "tactic": "Credential Access",
+    "description": "Adversaries try many passwords or password hashes to gain access to accounts when passwords are unknown. This includes password guessing, password spraying and credential stuffing against services such as SSH, RDP, FTP and web logins.",
+    "keywords": "brute force password guessing password spraying credential stuffing repeated failed logins authentication failures ssh rdp ftp",
+    "detection": "Many failed authentication events from one source in a short time, or one source trying many accounts.",
+    "mitigation": "Block or rate-limit the source IP; enforce account lockout; require multi-factor authentication; use strong password policy; disable unused remote services."
+  },
+  {
+    "id": "T1498",
+    "name": "Network Denial of Service",
+    "tactic": "Impact",
+    "description": "Adversaries perform network denial of service attacks to degrade or block availability of targeted resources by flooding the network with traffic, such as SYN floods, UDP floods or reflection and amplification attacks.",
+    "keywords": "ddos denial of service flood syn flood udp flood icmp flood bandwidth exhaustion very high packet rate many connections availability",
+    "detection": "Sudden very high packet or connection rates, a high share of SYN packets, traffic from many sources to one destination.",
+    "mitigation": "Enable rate limiting and SYN cookies; use upstream DDoS protection or a CDN; filter traffic at the edge; scale capacity; contact the ISP."
+  },
+  {
+    "id": "T1499",
+    "name": "Endpoint Denial of Service",
+    "tactic": "Impact",
+    "description": "Adversaries exhaust the resources of a single host or application, for example by sending many expensive requests, so that the service becomes unavailable to legitimate users.",
+    "keywords": "endpoint denial of service application layer dos http flood slowloris resource exhaustion cpu memory service unavailable",
+    "detection": "Server CPU or memory exhaustion, many slow or incomplete HTTP requests, rising application errors.",
+    "mitigation": "Apply request throttling; use a web application firewall; set connection timeouts; patch vulnerable services."
+  },
+  {
+    "id": "T1046",
+    "name": "Network Service Discovery",
+    "tactic": "Discovery",
+    "description": "Adversaries scan remote hosts and network devices for running services and open ports that could be exploited, often using tools such as nmap.",
+    "keywords": "port scan network service discovery nmap probing open ports many destination ports syn scan enumeration",
+    "detection": "One source connecting to many different ports or hosts in a short period, with few bytes exchanged.",
+    "mitigation": "Block the scanning source; restrict exposed ports with a firewall; segment the network; use an intrusion prevention system."
+  },
+  {
+    "id": "T1595",
+    "name": "Active Scanning",
+    "tactic": "Reconnaissance",
+    "description": "Adversaries execute active reconnaissance scans to gather information about target infrastructure, including IP ranges, open ports, vulnerabilities and web directories, before an attack.",
+    "keywords": "active scanning reconnaissance vulnerability scan directory enumeration wordlist scanner banner grabbing internet-wide scan",
+    "detection": "Requests to many non-existent paths or hosts, known scanner user agents, sequential probing of address ranges.",
+    "mitigation": "Block scanner sources; minimize exposed services and banners; monitor and rate-limit repeated 404 responses."
+  },
+  {
+    "id": "T1190",
+    "name": "Exploit Public-Facing Application",
+    "tactic": "Initial Access",
+    "description": "Adversaries exploit weaknesses in internet-facing software such as web servers and applications, using attacks like SQL injection, command injection, path traversal or known vulnerabilities, to gain initial access.",
+    "keywords": "exploit public-facing application web attack sql injection command injection cross-site scripting path traversal malicious payload http 500 errors web server vulnerability",
+    "detection": "Unusual payloads in HTTP requests, high rate of HTTP error responses, injection patterns in web logs, high payload entropy.",
+    "mitigation": "Patch web applications; deploy a web application firewall; validate and sanitize input; use least-privilege database accounts; monitor web logs."
+  },
+  {
+    "id": "T1566",
+    "name": "Phishing",
+    "tactic": "Initial Access",
+    "description": "Adversaries send deceptive messages, usually email with malicious links or attachments, to trick victims into running malware or revealing credentials.",
+    "keywords": "phishing spearphishing email malicious attachment malicious link fake login page credential harvesting spoofed sender",
+    "detection": "Emails with mismatched sender domains, newly registered link domains, macro-enabled attachments, users reporting suspicious mail.",
+    "mitigation": "Enable email filtering and attachment sandboxing; use SPF, DKIM and DMARC; train users to report phishing; block macros from the internet."
+  },
+  {
+    "id": "T1078",
+    "name": "Valid Accounts",
+    "tactic": "Initial Access, Persistence, Privilege Escalation, Defense Evasion",
+    "description": "Adversaries use stolen or leaked credentials of legitimate accounts to access systems, which makes malicious activity look like normal user activity.",
+    "keywords": "valid accounts stolen credentials compromised account unusual login time impossible travel new location successful login after failures",
+    "detection": "Logins at unusual times or from new countries, a successful login right after many failures, accounts used from two distant places.",
+    "mitigation": "Require multi-factor authentication; reset exposed credentials; review account activity; apply conditional access policies."
+  },
+  {
+    "id": "T1071",
+    "name": "Application Layer Protocol",
+    "tactic": "Command and Control",
+    "description": "Adversaries communicate with a command and control server using common application protocols such as HTTP, HTTPS or DNS so that the traffic blends in with normal network activity.",
+    "keywords": "command and control c2 beaconing periodic callback http https dns tunneling regular interval suspicious domain malware communication",
+    "detection": "Regular, periodic outbound connections to rare domains, unusually long DNS queries, small repeated HTTP posts.",
+    "mitigation": "Block known malicious domains and IPs; use DNS filtering; inspect outbound traffic; isolate the infected host."
+  },
+  {
+    "id": "T1048",
+    "name": "Exfiltration Over Alternative Protocol",
+    "tactic": "Exfiltration",
+    "description": "Adversaries steal data by sending it out over a protocol different from the main command and control channel, such as FTP, DNS or SMTP, often to an unusual external server.",
+    "keywords": "data exfiltration large outbound transfer ftp dns smtp unusual upload data theft sensitive data leaving network",
+    "detection": "Large outbound transfers to unfamiliar hosts, uploads outside business hours, unusual protocol use by internal servers.",
+    "mitigation": "Apply data loss prevention rules; restrict outbound protocols; monitor egress volume; isolate the affected host."
+  },
+  {
+    "id": "T1021",
+    "name": "Remote Services",
+    "tactic": "Lateral Movement",
+    "description": "Adversaries use valid accounts to log into remote services such as RDP, SSH, SMB or VNC and move from one internal system to another.",
+    "keywords": "remote services lateral movement rdp ssh smb vnc internal login between hosts admin shares pass the hash",
+    "detection": "Internal hosts logging into many other hosts, remote logins from workstations to servers that never occurred before.",
+    "mitigation": "Segment the network; restrict remote access to admin hosts; require multi-factor authentication; monitor internal remote logins."
+  },
+  {
+    "id": "T1059",
+    "name": "Command and Scripting Interpreter",
+    "tactic": "Execution",
+    "description": "Adversaries abuse command and script interpreters such as PowerShell, Bash, cmd or Python to execute commands and run malicious code on a system.",
+    "keywords": "command and scripting interpreter powershell bash cmd python script execution encoded command suspicious process obfuscated script",
+    "detection": "Encoded or obfuscated PowerShell, interpreters launched by office applications or web servers, unusual script execution.",
+    "mitigation": "Restrict script execution policies; enable script logging; use application allow-listing; remove unneeded interpreters."
+  },
+  {
+    "id": "T1486",
+    "name": "Data Encrypted for Impact",
+    "tactic": "Impact",
+    "description": "Adversaries encrypt data on target systems to interrupt availability and demand payment, as in ransomware attacks, often renaming files with a new extension and leaving a ransom note.",
+    "keywords": "ransomware data encrypted for impact file encryption ransom note mass file rename extension changed shadow copies deleted",
+    "detection": "Mass file modifications or renames in a short time, ransom note files, deletion of backups or shadow copies.",
+    "mitigation": "Keep offline backups; isolate infected hosts immediately; restrict write access; patch systems; use endpoint protection."
+  },
+  {
+    "id": "T1133",
+    "name": "External Remote Services",
+    "tactic": "Initial Access, Persistence",
+    "description": "Adversaries use externally exposed remote access services such as VPN, Citrix or remote desktop to enter a network, often with stolen credentials.",
+    "keywords": "external remote services vpn remote desktop citrix exposed rdp gateway login from internet remote access initial access",
+    "detection": "Logins to VPN or RDP gateways from unusual locations, many authentication attempts against exposed gateways.",
+    "mitigation": "Require multi-factor authentication on remote access; limit exposure with allow-lists; patch gateways; monitor remote logins."
+  }
+]

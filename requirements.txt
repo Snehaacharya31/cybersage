@@ -1,0 +1,13 @@
+numpy
+pandas
+scikit-learn
+joblib
+requests
+streamlit
+
+# Optional
+# xgboost                  # python train_detector.py --model xgb
+# imbalanced-learn         # python train_detector.py --smote
+# sentence-transformers    # better RAG retrieval (embeddings backend)
+# faiss-cpu
+# matplotlib

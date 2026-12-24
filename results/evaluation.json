@@ -1,0 +1,14 @@
+{
+  "n_alerts": 28,
+  "retrieval_backend": "tfidf",
+  "retrieval_top1_accuracy": 0.8928571428571429,
+  "retrieval_top3_accuracy": 1.0,
+  "llm_note": "Ollama not running: LLM with/without RAG comparison skipped. Start Ollama and re-run.",
+  "detector": {
+    "model": "rf",
+    "accuracy": 0.9911111111111112,
+    "precision_weighted": 0.9912389162389162,
+    "recall_weighted": 0.9911111111111112,
+    "f1_weighted": 0.9911059799295094
+  }
+}
