@@ -1,13 +1,6 @@
-numpy
-pandas
-scikit-learn
-joblib
-requests
-streamlit
-
-# Optional
-# xgboost                  # python train_detector.py --model xgb
-# imbalanced-learn         # python train_detector.py --smote
-# sentence-transformers    # better RAG retrieval (embeddings backend)
-# faiss-cpu
-# matplotlib
+joblib==1.6.0
+numpy==2.4.6
+pandas==3.1.2
+requests==2.34.2
+scikit-learn==1.9.1
+streamlit==1.69.0
